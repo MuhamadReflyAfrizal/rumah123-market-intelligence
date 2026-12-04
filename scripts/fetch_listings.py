@@ -32,7 +32,15 @@ def fetch_rumah123(
     print(f"Running reflydev/rumah123-scraper for '{location}' ({property_type}, maxItems={max_items})...")
     run = client.actor("reflydev/rumah123-scraper").call(run_input=run_input)
 
-    items = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+    run_id = (run.get("id") if isinstance(run, dict) else getattr(run, "id", None)) or (run.get("data", {}).get("id") if isinstance(run, dict) and isinstance(run.get("data"), dict) else None)
+    dataset_id = (run.get("defaultDatasetId") if isinstance(run, dict) else getattr(run, "defaultDatasetId", None)) or (run.get("data", {}).get("defaultDatasetId") if isinstance(run, dict) and isinstance(run.get("data"), dict) else None)
+    if dataset_id:
+        items = list(client.dataset(dataset_id).iterate_items())
+    elif run_id:
+        items = list(client.run(run_id).dataset().iterate_items())
+    else:
+        last_run = client.actor("reflydev/rumah123-scraper").last_run().get() or {}
+        items = list(client.dataset(last_run.get("defaultDatasetId", "")).iterate_items())
     if not items:
         raise RuntimeError("No listings returned from dataset.")
 
