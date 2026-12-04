@@ -1,16 +1,18 @@
 # Rumah123 Market Intelligence
 
+> **Apify Actor:** [Rumah123 Property Scraper](https://apify.com/reflydev/rumah123-scraper) (eflydev/rumah123-scraper)
+
 Repositori lokal untuk mengambil, membersihkan, memperkaya spesifikasi, menyaring anomali harga, dan menganalisis data listing properti dari Rumah123 menggunakan Actor Apify `reflydev/rumah123-scraper`.
 
 ## Struktur Proyek
 
-* `scripts/fetch_listings.py` — Mengambil dataset hasil *run* Apify ke file lokal.
-* `scripts/enrich_specs_from_text.py` — Melengkapi spesifikasi properti dari teks judul/deskripsi bila kolom terstruktur masih kosong.
-* `scripts/filter_outliers.py` — Menyaring nilai ekstrem/anomali (seperti luas atau harga tidak wajar) agar statistik pasar lebih akurat.
-* `src/spec_parser.py` — Utilitas *parsing* spesifikasi properti (kamar, luas tanah/bangunan, sertifikat, harga).
-* `src/debug_logger.py` — Pencatatan log diagnostik selama proses *scraping* & pemrosesan.
-* `data/` — Menyimpan file CSV hasil *export* dan eksperimen (diabaikan oleh `.gitignore`).
-* `actor-src/` — Salinan sumber Actor lokal (diabaikan oleh `.gitignore`; kode utama Actor dikelola terpisah di `C:\Projects\rumah123-scraper`).
+* `scripts/fetch_listings.py` â€” Mengambil dataset hasil *run* Apify ke file lokal.
+* `scripts/enrich_specs_from_text.py` â€” Melengkapi spesifikasi properti dari teks judul/deskripsi bila kolom terstruktur masih kosong.
+* `scripts/filter_outliers.py` â€” Menyaring nilai ekstrem/anomali (seperti luas atau harga tidak wajar) agar statistik pasar lebih akurat.
+* `src/spec_parser.py` â€” Utilitas *parsing* spesifikasi properti (kamar, luas tanah/bangunan, sertifikat, harga).
+* `src/debug_logger.py` â€” Pencatatan log diagnostik selama proses *scraping* & pemrosesan.
+* `data/` â€” Menyimpan file CSV hasil *export* dan eksperimen (diabaikan oleh `.gitignore`).
+* `actor-src/` â€” Salinan sumber Actor lokal (diabaikan oleh `.gitignore`; kode utama Actor dikelola terpisah di `C:\Projects\rumah123-scraper`).
 
 ## Prasyarat & Konfigurasi
 
