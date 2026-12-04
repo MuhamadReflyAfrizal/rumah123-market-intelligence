@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+data/live_*.csv
+data/market_benchmark_report.csv
