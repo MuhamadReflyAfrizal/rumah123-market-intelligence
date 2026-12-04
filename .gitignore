@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 data/live_*.csv
 data/market_benchmark_report.csv
+data/*.csv
+actor-src/
